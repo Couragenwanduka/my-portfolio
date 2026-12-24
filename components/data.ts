@@ -1,0 +1,326 @@
+export const contact = {
+  email: 'courageobunike@gmail.com',
+  phone: '09049854437',
+  github: 'https://github.com/Couragenwanduka',
+  linkedin: 'https://www.linkedin.com/in/couragenduka',
+  x: 'https://x.com/couragenwaigbo',
+  cv: '/Courage_Nduka_CV.pdf',
+}
+
+export const proof = [
+  { value: '3', unit: 'years', label: 'shipping production code, no gaps' },
+  { value: '20', unit: 'devs', label: 'led on a learning platform at Genesys' },
+  { value: '+40', unit: '%', label: 'user engagement on that platform' },
+  { value: '3', unit: 'countries', label: 'of clients: Nigeria, Russia, India' },
+  { value: '5', unit: 'platforms', label: 'built at CMS and SeamFlex, live or in staging' },
+]
+
+export type CaseFile = {
+  id: string
+  tag: string
+  client: string
+  title: string
+  problem: string
+  actions: string[]
+  outcome: string
+  stack: string[]
+}
+
+export const caseFiles: CaseFile[] = [
+  {
+    id: 'CF-01',
+    tag: 'Four products, one team',
+    client: 'Corona Management Systems',
+    title: 'Four products for one company, all running at the same time.',
+    problem:
+      'CMS runs event ticketing, event access, public health insurance and live polling. Each one has money, personal records or a live crowd riding on it.',
+    actions: [
+      'ondoo: ticketing for Lagos with Paystack checkout, door check-in and host payouts, plus a full frontend redesign now in staging.',
+      'CHIMIS: white-label health insurance where each programme is its own tenant, with plans, beneficiaries, coverage and provider access.',
+      'Onevie: event access API with registration, Stripe and Paystack, and QR and kiosk check-in, built on Clean Architecture.',
+      'ondoo Poll: live voting where phones join by code and the big screen updates in real time.',
+    ],
+    outcome: 'Onevie and the CHIMIS BHIS provider portal are live, ondoo Poll ran a staff awards night, ondoo’s redesign is in staging.',
+    stack: ['Next.js', 'NestJS', 'Python', 'PostgreSQL', 'Redis', 'Paystack'],
+  },
+  {
+    id: 'CF-02',
+    tag: 'Production rescue',
+    client: 'Punch Group · India',
+    title: 'Brought in when production was slow, wrong and losing data.',
+    problem:
+      'A live app was loading slowly, showing incorrect data and users were reporting lost records. I had one month.',
+    actions: [
+      'Traced the slow loads to missing backend pagination pulling far too much data per request.',
+      'Audited the codebase and found an unauthorized backdoor plus other security weaknesses.',
+      'Wrote up root causes and fixes the team could act on.',
+    ],
+    outcome: 'Root causes found and a hidden backdoor exposed inside a one-month contract.',
+    stack: ['Node.js', 'Database audit', 'Security review'],
+  },
+  {
+    id: 'CF-03',
+    tag: 'Team lead',
+    client: 'Genesys',
+    title: 'Led 20 developers to ship a learning management system.',
+    problem:
+      'An intern team of 20 needed direction, a backend that would hold up, and an AI tutor wired in.',
+    actions: [
+      'Designed the backend and database, and set the team up on test-driven development.',
+      'Integrated an AI tutoring API into the course flow.',
+      'Reviewed code and kept 20 people shipping in one direction.',
+    ],
+    outcome: '+40% user engagement, +35% course completion, 10% less downtime, 15% easier to maintain.',
+    stack: ['Node.js', 'PostgreSQL', 'Jest', 'AI API'],
+  },
+  {
+    id: 'CF-04',
+    tag: 'Multi-tenant SaaS',
+    client: 'SeamFlex',
+    title: 'Real-time project management for many companies on one platform.',
+    problem:
+      'Each company needs its own data, its own permissions and live collaboration, on shared infrastructure.',
+    actions: [
+      'Built permission-aware REST APIs and workflows with NestJS.',
+      'Added real-time collaboration over WebSockets.',
+      'Shipped task hierarchies, sprint management and interactive Gantt charts.',
+    ],
+    outcome: 'Grew from frontend developer to full stack engineer on the same product.',
+    stack: ['NestJS', 'React', 'WebSockets', 'RBAC', 'PostgreSQL'],
+  },
+  {
+    id: 'CF-05',
+    tag: 'Enterprise workflow',
+    client: 'FIT Group of Companies',
+    title: 'Paper memos replaced with routed, approved, tracked ones.',
+    problem: 'Internal memos moved between departments by hand, with no record of who approved what.',
+    actions: [
+      'Owned the whole build, frontend and backend.',
+      'Built department routing, multi-level approvals and review actions.',
+      'Added status tracking so every memo has a clear trail.',
+    ],
+    outcome: 'One system of record for memos across departments.',
+    stack: ['Next.js', 'Node.js', 'PostgreSQL'],
+  },
+  {
+    id: 'CF-06',
+    tag: 'Remote contract',
+    client: 'EaseHow · Russia',
+    title: 'A freelance marketplace that lives inside Telegram.',
+    problem: 'Clients and freelancers already lived in Telegram. The product had to meet them there.',
+    actions: [
+      'Built EaseHow as a Telegram Mini App with an embedded web experience.',
+      'Built the Telegram bot for matching, messaging and project tracking.',
+      'Built the marketing landing page.',
+    ],
+    outcome: 'Delivered end to end for an overseas client, fully remote.',
+    stack: ['React', 'Telegram Mini Apps', 'Bot API', 'Node.js'],
+  },
+]
+
+export type Role = {
+  company: string
+  role: string
+  start: [number, number] // [year, month 1-12]
+  end: [number, number] | null
+  points: string[]
+}
+
+export const roles: Role[] = [
+  {
+    company: 'Corona Management Systems',
+    role: 'Full Stack Engineer',
+    start: [2026, 9],
+    end: null,
+    points: [
+      'Shipping ondoo, Onevie, CHIMIS and ondoo Poll, from interface to API to database.',
+      'Security, performance, testing and deployment for business software.',
+    ],
+  },
+  {
+    company: 'SeamFlex',
+    role: 'Full Stack Software Engineer',
+    start: [2026, 6],
+    end: null,
+    points: [
+      'SeamSuite: multi-tenant project management across frontend, backend and data.',
+      'Permission-aware APIs and real-time collaboration with NestJS and WebSockets.',
+    ],
+  },
+  {
+    company: 'SeamFlex',
+    role: 'Frontend Developer',
+    start: [2025, 6],
+    end: [2026, 7],
+    points: ['Reusable React interfaces wired to backend APIs.', 'Promoted into full stack work.'],
+  },
+  {
+    company: 'Mecnix',
+    role: 'Full Stack Developer',
+    start: [2024, 7],
+    end: [2025, 5],
+    points: [
+      'Built and deployed apps on Node.js, React, Next.js, PostgreSQL and MongoDB.',
+      'From design handoff to production.',
+    ],
+  },
+  {
+    company: 'Genesys',
+    role: 'Backend Developer',
+    start: [2023, 12],
+    end: [2024, 9],
+    points: ['Led 20 developers on an LMS.', '+40% engagement, +35% completion.'],
+  },
+]
+
+export const layers = [
+  {
+    name: 'Interface',
+    note: 'What people touch',
+    items: ['React', 'Next.js', 'React Native', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    name: 'API',
+    note: 'Rules, auth, business logic',
+    items: ['Node.js', 'NestJS', 'Express', 'Spring Boot', 'FastAPI', 'Go', 'REST', 'RBAC'],
+  },
+  {
+    name: 'Data & realtime',
+    note: 'Where truth lives',
+    items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Prisma', 'TypeORM', 'WebSockets', 'Socket.IO'],
+  },
+  {
+    name: 'Infrastructure',
+    note: 'Keeping it up',
+    items: ['Docker', 'Linux', 'Nginx', 'PM2', 'Git', 'DDD', 'Multi-tenancy'],
+  },
+]
+
+export type Product = {
+  title: string
+  kind: 'Platform' | 'Live product' | 'Mobile' | 'Web'
+  org?: 'CMS' | 'SeamFlex' // where I built it; unset = earlier and freelance work
+  status?: 'Live' | 'Staging'
+  blurb: string
+  image: string
+  fit?: 'contain' // for screenshots that are not 16:10
+  bg?: string
+  links: { label: string; href: string }[]
+}
+
+export const products: Product[] = [
+  {
+    title: 'ondoo',
+    kind: 'Platform',
+    org: 'CMS',
+    status: 'Staging',
+    blurb:
+      'Event ticketing for Lagos: discovery, Paystack checkout, door check-in, payouts, teams and live games. The redesign on staging opens on a living 3D city of events.',
+    image: '/work/ondoo.jpg',
+    links: [
+      { label: 'Staging redesign', href: 'https://staging.useondoo.com/' },
+      { label: 'Live site', href: 'https://www.useondoo.com' },
+    ],
+  },
+  {
+    title: 'Onevie',
+    kind: 'Platform',
+    org: 'CMS',
+    status: 'Live',
+    blurb:
+      'Event access platform: registration, ticketing, Stripe and Paystack, QR and kiosk check-in, live dashboards. Python API on Clean Architecture with Celery and Redis.',
+    image: '/work/onevie.jpg',
+    links: [{ label: 'Visit', href: 'https://www.onevie.app' }],
+  },
+  {
+    title: 'CHIMIS',
+    kind: 'Platform',
+    org: 'CMS',
+    status: 'Live',
+    blurb:
+      'White-label health insurance platform for public programmes: beneficiaries, plans, coverage and provider access, one tenant per programme. This is the BHIS provider portal.',
+    image: '/work/chimis.jpg',
+    links: [{ label: 'Provider portal', href: 'https://bhishcp.chimis.app/login' }],
+  },
+  {
+    title: 'ondoo Poll',
+    kind: 'Live product',
+    org: 'CMS',
+    status: 'Live',
+    blurb:
+      'Live voting for events. Guests join by code or QR from their phones and the big screen shows votes landing in real time. Ran a staff and crew awards night.',
+    image: '/work/poll.jpg',
+    fit: 'contain',
+    bg: '#ee6370',
+    links: [{ label: 'Join a poll', href: 'https://ondoo-poll.vercel.app/' }],
+  },
+  {
+    title: 'SeamSuite',
+    kind: 'Platform',
+    org: 'SeamFlex',
+    status: 'Staging',
+    blurb:
+      'Enterprise workflow platform: one sign-in (SeamID) across CRM, field service, grants, time tracking and project management with sprints and Gantt charts.',
+    image: '/work/seamsuite.jpg',
+    links: [{ label: 'Staging', href: 'https://staging.seamsuite.com/' }],
+  },
+  {
+    title: 'EaseHow',
+    kind: 'Live product',
+    blurb: 'Freelance marketplace inside Telegram: Mini App, bot and landing page.',
+    image: '/shot-5-33-34.png',
+    links: [
+      { label: 'Visit', href: 'https://ease.how/en' },
+      { label: 'Bot', href: 'https://t.me/easehowbot' },
+    ],
+  },
+  {
+    title: 'Zwilt',
+    kind: 'Live product',
+    blurb: 'Hiring platform that helps companies run their recruiting process.',
+    image: '/Screenshot 2025-01-05 at 16.49.56.png',
+    links: [{ label: 'Visit', href: 'https://app.zwilt.com/auth/signin' }],
+  },
+  {
+    title: 'Flight search',
+    kind: 'Web',
+    blurb: 'Search, filter and compare flights with real-time filtering. Google Flights style.',
+    image: '/Screenshot 2025-01-05 at 16.25.55.png',
+    links: [
+      { label: 'Live', href: 'https://spotter-ten.vercel.app/' },
+      { label: 'Code', href: 'https://github.com/Couragenwanduka/spotter.git' },
+    ],
+  },
+  {
+    title: 'SolraLab',
+    kind: 'Web',
+    blurb: 'Content site and blog built with Next.js.',
+    image: '/Screenshot 2025-01-05 at 16.53.06.png',
+    links: [{ label: 'Visit', href: 'https://www.solralab.com/' }],
+  },
+  {
+    title: 'Uifry',
+    kind: 'Web',
+    blurb: 'Multi-page Next.js site with a Leaflet map for routing.',
+    image: '/Screenshot 2025-01-05 at 15.57.34.png',
+    links: [
+      { label: 'Live', href: 'https://uifry-beta-lake.vercel.app/' },
+      { label: 'Code', href: 'https://github.com/Couragenwanduka/Uifry.git' },
+    ],
+  },
+  {
+    title: 'Mecnix',
+    kind: 'Web',
+    blurb: 'Company landing page: services, testimonials, clear call to action.',
+    image: '/Screenshot 2025-01-05 at 15.59.48.png',
+    links: [{ label: 'Live', href: 'https://mecnix-alpha.vercel.app/' }],
+  },
+]
+
+export const repos = [
+  { name: 'datumBackend', lang: 'Node · PostgreSQL · Gemini', desc: 'Student records API with AI feedback.', href: 'https://github.com/Couragenwanduka/datumBackend' },
+  { name: 'Go_api', lang: 'Go · Gorilla Mux · JWT', desc: 'Auth API: register, login, refresh tokens.', href: 'https://github.com/Couragenwanduka/Go_api' },
+  { name: 'Expense-Tracker-api', lang: 'Node · MongoDB', desc: 'Expense backend with a schema normalized to 3NF.', href: 'https://github.com/Couragenwanduka/Expense-Tracker-api' },
+  { name: 'Bookworm_Backend', lang: 'Node · Express · MongoDB', desc: 'Bookstore API, MVP shipped in two months as lead backend.', href: 'https://github.com/Couragenwanduka/Bookworm_Backend' },
+  { name: 'MecnixBlog', lang: 'Node · Express · MongoDB', desc: 'Blog API with auth and roles, released with permission.', href: 'https://github.com/Couragenwanduka/MecnixBlog' },
+]

@@ -1,30 +1,34 @@
-import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
-import "./globals.css";
-import { Toaster } from "sonner"; // 👈 import Toaster
+import type { Metadata } from 'next'
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import { Toaster } from 'sonner'
+import './globals.css'
 
-const roboto = Roboto({
-  subsets: ["latin"],
-  variable: "--font-roboto",
-  weight: ["100", "300", "400", "500", "700", "900"],
-});
+const sans = Geist({ subsets: ['latin'], variable: '--font-geist' })
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
+const serif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument',
+})
 
 export const metadata: Metadata = {
-  title: "Courage Nduka",
-  description: "Courage Nduka's Portfolio website",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body className={`${roboto.variable} antialiased`}>
-        {children}
-        <Toaster richColors position="top-right" /> {/* 👈 add here */}
-      </body>
-    </html>
-  );
+  title: 'Courage Nduka · Full Stack Engineer',
+  description:
+    'Full stack engineer in Abuja. Interface to API to database. Multi-tenant SaaS, real-time systems and production rescue.',
+  openGraph: {
+    title: 'Courage Nduka · Full Stack Engineer',
+    description: 'Software that stays up when it matters.',
+  },
 }
+
+const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => (
+  <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <body>
+      {children}
+      <Toaster theme="dark" position="bottom-center" />
+    </body>
+  </html>
+)
+
+export default RootLayout

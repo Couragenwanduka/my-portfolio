@@ -1,0 +1,142 @@
+'use client'
+
+import { useState } from 'react'
+import { products, repos, type Product } from './data'
+import SectionHead from './section-head'
+
+const filters = ['All', 'CMS', 'SeamFlex', 'More work'] as const
+type Filter = (typeof filters)[number]
+const matches = (p: Product, f: Filter) =>
+  f === 'All' || (f === 'More work' ? !p.org : p.org === f)
+
+const Card = ({ p, big }: { p: Product; big?: boolean }) => (
+  <article
+    className={`spot group flex flex-col overflow-hidden rounded-3xl border border-line bg-panel transition hover:border-fg/20 ${
+      big ? 'md:col-span-2' : ''
+    }`}
+  >
+    <div
+      className={`relative overflow-hidden bg-raise ${big ? 'aspect-[16/8]' : 'aspect-[16/10]'}`}
+      style={p.bg ? { background: p.bg } : undefined}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={encodeURI(p.image)}
+        alt={`${p.title} screenshot`}
+        loading="lazy"
+        className={`h-full w-full transition duration-700 group-hover:scale-[1.04] ${p.fit === 'contain' ? 'object-contain' : 'object-cover object-top'}`}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-panel via-transparent to-transparent" />
+      <div className="absolute top-4 left-4 flex gap-2 font-mono text-[11px]">
+        <span className="rounded-lg bg-ink/80 px-2.5 py-1 text-mute backdrop-blur">
+          {p.org ? `${p.org} · ${p.kind}` : p.kind}
+        </span>
+        {p.status && (
+          <span
+            className={`flex items-center gap-1.5 rounded-lg bg-ink/80 px-2.5 py-1 backdrop-blur ${
+              p.status === 'Live' ? 'text-ok' : 'text-warn'
+            }`}
+          >
+            <span className={`size-1.5 rounded-full ${p.status === 'Live' ? 'bg-ok' : 'bg-warn'}`} />
+            {p.status === 'Live' ? 'Live' : 'In staging'}
+          </span>
+        )}
+      </div>
+    </div>
+    <div className="flex flex-1 flex-col gap-4 p-6">
+      <div>
+        <h3 className="text-xl font-semibold tracking-tight">{p.title}</h3>
+        <p className="mt-1.5 text-mute">{p.blurb}</p>
+      </div>
+      <div className="mt-auto flex flex-wrap gap-2">
+        {p.links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-line px-3 py-1.5 text-sm transition hover:border-ok/50 hover:text-ok"
+          >
+            {l.label} <span aria-hidden>↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </article>
+)
+
+const Work = () => {
+  const [f, setF] = useState<Filter>('All')
+  const list = products.filter((p) => matches(p, f))
+
+  return (
+    <section id="work" className="border-t border-line bg-panel/30 py-28 md:py-36">
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionHead
+          index="04"
+          kicker="Shipped"
+          title={
+            <>
+              Real products, <span className="font-serif font-normal text-ok italic">real users.</span>
+            </>
+          }
+          aside={
+            <div className="flex flex-wrap gap-2">
+              {filters.map((x) => (
+                <button
+                  key={x}
+                  onClick={() => setF(x)}
+                  className={`rounded-xl px-3.5 py-2 text-sm transition ${
+                    f === x ? 'bg-fg text-ink' : 'border border-line text-mute hover:text-fg'
+                  }`}
+                >
+                  {x}
+                </button>
+              ))}
+            </div>
+          }
+        />
+
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {list.map((p, i) => (
+            <Card key={p.title} p={p} big={i === 0} />
+          ))}
+        </div>
+
+        <div className="reveal mt-16 overflow-hidden rounded-3xl border border-line bg-ink">
+          <div className="flex items-center justify-between border-b border-line px-6 py-4">
+            <p className="font-mono text-sm">
+              <span className="text-ok">$</span> ls ~/open-source
+            </p>
+            <a
+              href="https://github.com/Couragenwanduka"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs text-mute hover:text-ok"
+            >
+              github.com/Couragenwanduka ↗
+            </a>
+          </div>
+          {repos.map((r) => (
+            <a
+              key={r.name}
+              href={r.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group grid gap-1 border-b border-line px-6 py-4 transition last:border-b-0 hover:bg-panel md:grid-cols-[240px_260px_1fr_24px] md:items-center"
+            >
+              <span className="font-mono text-sm text-fg group-hover:text-ok">{r.name}</span>
+              <span className="font-mono text-xs text-mute">{r.lang}</span>
+              <span className="text-sm text-mute">{r.desc}</span>
+              <span className="hidden text-mute transition group-hover:translate-x-1 group-hover:text-ok md:block">
+                →
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default Work

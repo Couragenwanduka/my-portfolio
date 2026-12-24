@@ -1,53 +1,27 @@
-'use client'
-import React, { useState, useEffect } from 'react'
-import NavHeader from '@/components/navHeader'
+import Nav from '@/components/nav'
 import Hero from '@/components/hero'
-import About from '@/components/about'
-import Skills from '@/components/skills'
-import Experience from '@/components/experience'
-import Project from '@/components/project'
-import Footer from '@/components/footer'
+import Proof from '@/components/proof'
+import CaseFiles from '@/components/case-files'
+import Uptime from '@/components/uptime'
+import Stack from '@/components/stack'
+import Work from '@/components/work'
+import Contact from '@/components/contact'
+import Effects from '@/components/effects'
 
-const Page = () => {
-  const [showTop, setShowTop] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setShowTop(true)
-      } else {
-        setShowTop(false)
-      }
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  return (
-    <div>
-      <NavHeader />
+const Page = () => (
+  <>
+    <Effects />
+    <Nav />
+    <main>
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Project />
-      <Footer />
-
-      {/* Back to Top Arrow */}
-      {showTop && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-5 z-[99999] right-5 bg-[#D0BCFE] text-[#381e72] p-3 rounded-lg flex justify-center items-center size-8 shadow-lg hover:scale-110 transition-transform"
-        >
-          <p className='text-xl font-bold'  >↑</p>
-        </button>
-      )}
-    </div>
-  )
-}
+      <Proof />
+      <CaseFiles />
+      <Uptime />
+      <Stack />
+      <Work />
+      <Contact />
+    </main>
+  </>
+)
 
 export default Page
