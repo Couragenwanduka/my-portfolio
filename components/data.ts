@@ -126,10 +126,12 @@ export const caseFiles: CaseFile[] = [
       'Patient app, phone first: book a doctor, read results with the doctor’s note in plain words, pay the bill, call an ambulance.',
       'Staff app with a screen for each job: the doctor’s day and visit notes, nurse check-in and wards, emergency bays and paging, pharmacy, lab bench and admin.',
       'Ambulance control room, video visits on mediasoup, and an early-warning score (NEWS2) that prompts staff but never decides for them.',
-      'Spring Boot API on PostgreSQL with Flyway migrations, plus a Python service for forecasts.',
+      'Spring Boot API on PostgreSQL with Flyway migrations.',
+      'Python ML service (FastAPI, scikit-learn, MLflow): a missed-visit model and a gradient-boosting model for patients getting worse, trained on a de-identified copy of the data.',
+      'Both models run in shadow: logged next to the rule they could replace and checked against what really happened, never shown to staff until a person decides. Optional Whisper speech-to-text for dictated notes.',
     ],
     outcome: 'Working end to end on a demo hospital. Emergency care is never held up for payment.',
-    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript', 'Python', 'mediasoup'],
+    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript', 'Python', 'scikit-learn', 'MLflow', 'mediasoup'],
   },
 ]
 
@@ -228,7 +230,7 @@ export const products: Product[] = [
     title: 'Ìlera',
     kind: 'Platform',
     blurb:
-      'A hospital system for Nigeria, built end to end. A phone-first patient app for booking, results and bills, and a staff app for doctors, nurses, pharmacy, lab, admin and ambulance crews.',
+      'A hospital system for Nigeria, built end to end. A phone-first patient app for booking, results and bills, a staff app for doctors, nurses, pharmacy, lab, admin and ambulance crews, and a Python ML service whose models run in shadow next to the rules.',
     image: '/work/ilera.jpg',
     links: [{ label: 'Code', href: 'https://github.com/Couragenwanduka/ilera' }],
   },

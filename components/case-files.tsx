@@ -21,21 +21,20 @@ const CaseFiles = () => {
         aside="Jobs and builds where something real was on the line. What was wrong, what I did, what changed."
       />
 
-      <div className="reveal grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-        <div role="tablist" aria-label="Case files" className="flex flex-col gap-2">
+      <div className="reveal grid gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <div role="tablist" aria-label="Case files" className="flex flex-col gap-2 lg:sticky lg:top-24 lg:self-start">
           {caseFiles.map((f, i) => (
             <button
               key={f.id}
               role="tab"
               aria-selected={i === active}
               onClick={() => setActive(i)}
-              onMouseEnter={() => setActive(i)}
-              className={`group spot flex items-center gap-4 rounded-2xl border px-5 py-4 text-left transition-all duration-300 ${
+              className={`group spot flex items-center gap-4 rounded-2xl border px-4 py-3 text-left transition-all duration-300 ${
                 i === active ? 'border-ok/40 bg-raise' : 'border-line bg-panel/40 hover:bg-panel'
               }`}
             >
               <span className={`font-mono text-xs ${i === active ? 'text-ok' : 'text-mute'}`}>{f.id}</span>
-              <span className="flex-1">
+              <span className="min-w-0 flex-1">
                 <span className="block font-medium">{f.client}</span>
                 <span className="block text-sm text-mute">{f.tag}</span>
               </span>
@@ -60,27 +59,26 @@ const CaseFiles = () => {
             <span className="text-mute">{c.client}</span>
           </div>
 
-          <h3 className="mt-6 text-2xl leading-tight font-semibold tracking-tight md:text-[2rem]">{c.title}</h3>
+          <h3 className="mt-6 max-w-3xl text-2xl leading-tight font-semibold tracking-tight md:text-[2rem]">{c.title}</h3>
 
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <div>
-              <p className="font-mono text-[11px] tracking-widest text-warn uppercase">The problem</p>
-              <p className="mt-3 leading-relaxed text-mute">{c.problem}</p>
-            </div>
-            <div>
-              <p className="font-mono text-[11px] tracking-widest text-ok uppercase">What I did</p>
-              <ul className="mt-3 space-y-2.5">
-                {c.actions.map((a) => (
-                  <li key={a} className="flex gap-3 leading-relaxed text-fg/90">
-                    <span className="mt-2.5 size-1 shrink-0 rounded-full bg-ok" />
-                    {a}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="mt-8 max-w-3xl">
+            <p className="font-mono text-[11px] tracking-widest text-warn uppercase">The problem</p>
+            <p className="mt-3 text-[1.05rem] leading-relaxed text-mute">{c.problem}</p>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-ok/20 bg-ok/[0.06] p-5">
+          <div className="mt-9 max-w-3xl">
+            <p className="font-mono text-[11px] tracking-widest text-ok uppercase">What I did</p>
+            <ol className="mt-4 divide-y divide-line border-y border-line">
+              {c.actions.map((a, i) => (
+                <li key={a} className="flex gap-4 py-4 leading-relaxed text-fg/90">
+                  <span className="w-6 shrink-0 pt-0.5 font-mono text-xs text-ok">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{a}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="mt-8 max-w-3xl rounded-2xl border border-ok/20 bg-ok/[0.06] p-5">
             <p className="font-mono text-[11px] tracking-widest text-ok uppercase">Outcome</p>
             <p className="mt-2 text-lg font-medium">{c.outcome}</p>
           </div>
