@@ -19,7 +19,7 @@ const Contact = () => {
 
       <div className="relative mx-auto max-w-6xl">
         <p className="reveal mb-6 font-mono text-xs tracking-widest text-mute uppercase">
-          <span className="text-ok">05</span> / Contact
+          <span className="text-ok">06</span> / Contact
         </p>
         <h2 className="reveal text-[clamp(3rem,10vw,8.5rem)] leading-[0.88] font-semibold tracking-[-0.05em]">
           Let&apos;s build

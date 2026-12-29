@@ -18,7 +18,7 @@ const CaseFiles = () => {
             Not a list of skills. <span className="font-serif font-normal text-mute italic">Receipts.</span>
           </>
         }
-        aside="Six jobs where something real was on the line. What was wrong, what I did, what changed."
+        aside="Jobs and builds where something real was on the line. What was wrong, what I did, what changed."
       />
 
       <div className="reveal grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">

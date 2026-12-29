@@ -115,6 +115,21 @@ export const caseFiles: CaseFile[] = [
     ],
     outcome: 'Delivered end to end for an overseas client, fully remote.',
     stack: ['React', 'Telegram Mini Apps', 'Bot API', 'Node.js'],
+  },  {
+    id: 'CF-07',
+    tag: 'Own product',
+    client: 'Ìlera · personal build',
+    title: 'A whole hospital, from the front desk to the ambulance.',
+    problem:
+      'Many hospitals still run on paper cards, phone calls and the cash desk. Patients wait without knowing why, and staff write the same details again and again.',
+    actions: [
+      'Patient app, phone first: book a doctor, read results with the doctor’s note in plain words, pay the bill, call an ambulance.',
+      'Staff app with a screen for each job: the doctor’s day and visit notes, nurse check-in and wards, emergency bays and paging, pharmacy, lab bench and admin.',
+      'Ambulance control room, video visits on mediasoup, and an early-warning score (NEWS2) that prompts staff but never decides for them.',
+      'Spring Boot API on PostgreSQL with Flyway migrations, plus a Python service for forecasts.',
+    ],
+    outcome: 'Working end to end on a demo hospital. Emergency care is never held up for payment.',
+    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript', 'Python', 'mediasoup'],
   },
 ]
 
@@ -209,6 +224,14 @@ export type Product = {
 }
 
 export const products: Product[] = [
+  {
+    title: 'Ìlera',
+    kind: 'Platform',
+    blurb:
+      'A hospital system for Nigeria, built end to end. A phone-first patient app for booking, results and bills, and a staff app for doctors, nurses, pharmacy, lab, admin and ambulance crews.',
+    image: '/work/ilera.jpg',
+    links: [{ label: 'Code', href: 'https://github.com/Couragenwanduka/ilera' }],
+  },
   {
     title: 'ondoo',
     kind: 'Platform',
@@ -323,4 +346,70 @@ export const repos = [
   { name: 'Expense-Tracker-api', lang: 'Node · MongoDB', desc: 'Expense backend with a schema normalized to 3NF.', href: 'https://github.com/Couragenwanduka/Expense-Tracker-api' },
   { name: 'Bookworm_Backend', lang: 'Node · Express · MongoDB', desc: 'Bookstore API, MVP shipped in two months as lead backend.', href: 'https://github.com/Couragenwanduka/Bookworm_Backend' },
   { name: 'MecnixBlog', lang: 'Node · Express · MongoDB', desc: 'Blog API with auth and roles, released with permission.', href: 'https://github.com/Couragenwanduka/MecnixBlog' },
+]
+
+export type LabProject = {
+  name: string
+  tagline: string
+  status: 'Built' | 'In progress' | 'Learning'
+  layers: string[] // which parts of the stack it covers
+  points: string[]
+  stack: string[]
+  link?: { label: string; href: string }
+  note?: string
+}
+
+export const labProjects: LabProject[] = [
+  {
+    name: 'Routly',
+    tagline: 'A ride booking platform, built end to end.',
+    status: 'Built',
+    layers: ['Mobile', 'API', 'Data', 'Realtime', 'Admin', 'Web'],
+    points: [
+      'Rider and driver mobile app in React Native with Expo.',
+      'Express API on Prisma and PostgreSQL, with Redis and scheduled jobs.',
+      'Live ride updates pushed over Socket.IO.',
+      'Admin dashboard and marketing site, with Jest tests on the backend.',
+    ],
+    stack: ['React Native', 'Expo', 'Express', 'Prisma', 'Redis', 'Socket.IO', 'Jest'],
+    note: 'Private repos',
+  },
+  {
+    name: 'Kora',
+    tagline: 'Object storage from scratch in Go.',
+    status: 'In progress',
+    layers: ['API', 'Storage', 'Data'],
+    points: [
+      'Streams uploads to a temp file and renames atomically, so a failed upload never leaves half an object.',
+      'Streams downloads; PUT, GET, DELETE and paged listing by key.',
+      'JWT auth with bcrypt; object metadata in PostgreSQL; runs in Docker.',
+      'Next on the roadmap: checksums, range requests, multipart uploads, versioning, replication.',
+    ],
+    stack: ['Go', 'net/http', 'PostgreSQL', 'JWT', 'Docker'],
+    link: { label: 'GitHub', href: 'https://github.com/Couragenwanduka/kora' },
+  },
+  {
+    name: 'Machine learning, from first principles',
+    tagline: 'Writing the maths myself before reaching for a library.',
+    status: 'Learning',
+    layers: ['ML'],
+    points: [
+      'Salary prediction in naira with linear regression: the model and its cost function written by hand, gradient descent next.',
+      'A spam classifier in NumPy, starting from bag-of-words features.',
+      'Working through DataTalks.Club ML Zoomcamp: regression, classification, evaluation, deployment.',
+    ],
+    stack: ['Python', 'NumPy'],
+  },
+  {
+    name: 'AuthBridge',
+    tagline: 'Sign-in for many organisations from one service.',
+    status: 'Built',
+    layers: ['API', 'Security'],
+    points: [
+      'Organisations with plans and roles, each with its own users.',
+      'JWT sessions and HMAC-signed requests.',
+    ],
+    stack: ['Java', 'Spring Boot', 'JWT', 'HMAC'],
+    link: { label: 'GitHub', href: 'https://github.com/Couragenwanduka/AuthBridge' },
+  },
 ]

@@ -5,6 +5,7 @@ import CaseFiles from '@/components/case-files'
 import Uptime from '@/components/uptime'
 import Stack from '@/components/stack'
 import Work from '@/components/work'
+import Lab from '@/components/lab'
 import Contact from '@/components/contact'
 import Effects from '@/components/effects'
 
@@ -19,6 +20,7 @@ const Page = () => (
       <Uptime />
       <Stack />
       <Work />
+      <Lab />
       <Contact />
     </main>
   </>

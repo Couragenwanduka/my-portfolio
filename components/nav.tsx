@@ -8,6 +8,7 @@ const links = [
   { href: '#uptime', label: 'Track record' },
   { href: '#stack', label: 'Stack' },
   { href: '#work', label: 'Work' },
+  { href: '#lab', label: 'Lab' },
   { href: '#contact', label: 'Contact' },
 ]
 
