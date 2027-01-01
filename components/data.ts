@@ -326,7 +326,6 @@ export const products: Product[] = [
     blurb: 'Freelance marketplace inside Telegram: Mini App, bot and landing page.',
     image: '/shot-5-33-34.png',
     links: [
-      { label: 'Visit', href: 'https://ease.how/en' },
       { label: 'Bot', href: 'https://t.me/easehowbot' },
     ],
   },
@@ -335,7 +334,7 @@ export const products: Product[] = [
     kind: 'Live product',
     blurb: 'Hiring platform that helps companies run their recruiting process.',
     image: '/Screenshot 2025-01-05 at 16.49.56.png',
-    links: [{ label: 'Visit', href: 'https://app.zwilt.com/auth/signin' }],
+    links: [],
   },
   {
     title: 'Flight search',
@@ -352,7 +351,7 @@ export const products: Product[] = [
     kind: 'Web',
     blurb: 'Content site and blog built with Next.js.',
     image: '/Screenshot 2025-01-05 at 16.53.06.png',
-    links: [{ label: 'Visit', href: 'https://www.solralab.com/' }],
+    links: [],
   },
   {
     title: 'Uifry',
@@ -378,7 +377,6 @@ export const repos = [
   { name: 'Go_api', lang: 'Go · Gorilla Mux · JWT', desc: 'Auth API: register, login, refresh tokens.', href: 'https://github.com/Couragenwanduka/Go_api' },
   { name: 'Expense-Tracker-api', lang: 'Node · MongoDB', desc: 'Expense backend with a schema normalized to 3NF.', href: 'https://github.com/Couragenwanduka/Expense-Tracker-api' },
   { name: 'Bookworm_Backend', lang: 'Go · PostgreSQL · Claude', desc: 'Reading-room API: books, sync and a rate-limited AI companion. Began as the Node API I led in 2023.', href: 'https://github.com/Couragenwanduka/Bookworm_Backend' },
-  { name: 'MecnixBlog', lang: 'Node · Express · MongoDB', desc: 'Blog API with auth and roles, released with permission.', href: 'https://github.com/Couragenwanduka/MecnixBlog' },
 ]
 
 export type LabProject = {
