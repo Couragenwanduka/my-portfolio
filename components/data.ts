@@ -133,6 +133,23 @@ export const caseFiles: CaseFile[] = [
     outcome: 'Working end to end on a demo hospital. Emergency care is never held up for payment.',
     stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript', 'Python', 'scikit-learn', 'MLflow', 'mediasoup'],
   },
+  {
+    id: 'CF-08',
+    tag: 'Team project, rebuilt',
+    client: 'Bookworm · Learnable 2023, rebuilt solo',
+    title: 'A bootcamp reading app, grown into a real reading room.',
+    problem:
+      'In 2023 a team of us at Learnable shipped Bookworm as an intern project in two months, with me as lead backend. It worked, but reading a book on it was hard, and most of what made it a reading app was still on the wish list.',
+    actions: [
+      'Rebuilt it as a monorepo: a Go API on PostgreSQL and a Next.js 16 app, each now in its own repo with CI.',
+      'Imported 55 classics from Project Gutenberg with their real covers and chapters, so every book is free and legal to read.',
+      'A paged reader that turns each chapter into pages, with highlights, margin notes, paper, sepia and night themes, background sounds and read-aloud.',
+      'A reading companion on Claude that only knows the chapters you have read, so it never spoils what comes next, behind per-reader, per-IP and site-wide limits and a daily spend cap.',
+      'Highlights and notes sync to the account, while the shelf and reading log stay on the device. Deployed for free on Vercel, Render and Neon.',
+    ],
+    outcome: 'Live and free to read. The 2023 version is still up next to it, so the before and after are one click apart.',
+    stack: ['Go', 'PostgreSQL', 'Next.js', 'React', 'TypeScript', 'Tailwind', 'Claude API'],
+  },
 ]
 
 export type Role = {
@@ -233,6 +250,20 @@ export const products: Product[] = [
       'A hospital system for Nigeria, built end to end. A phone-first patient app for booking, results and bills, a staff app for doctors, nurses, pharmacy, lab, admin and ambulance crews, and a Python ML service whose models run in shadow next to the rules.',
     image: '/work/ilera.jpg',
     links: [{ label: 'Code', href: 'https://github.com/Couragenwanduka/ilera' }],
+  },
+  {
+    title: 'Bookworm',
+    kind: 'Live product',
+    status: 'Live',
+    blurb:
+      'A cozy reading room for classic books. Built with a team at Learnable in 2023, rebuilt by me in Go and Next.js: paged reading, highlights and notes, night mode, background sounds, read-aloud and a spoiler-free reading companion on Claude.',
+    image: '/work/bookworm.jpg',
+    links: [
+      { label: 'Live site', href: 'https://bookworm-reading-room.vercel.app' },
+      { label: 'Frontend code', href: 'https://github.com/Couragenwanduka/Bookworm-Frontend' },
+      { label: 'Backend code', href: 'https://github.com/Couragenwanduka/Bookworm_Backend' },
+      { label: '2023 version', href: 'https://books-fe-4.vercel.app' },
+    ],
   },
   {
     title: 'ondoo',
@@ -346,7 +377,7 @@ export const repos = [
   { name: 'datumBackend', lang: 'Node · PostgreSQL · Gemini', desc: 'Student records API with AI feedback.', href: 'https://github.com/Couragenwanduka/datumBackend' },
   { name: 'Go_api', lang: 'Go · Gorilla Mux · JWT', desc: 'Auth API: register, login, refresh tokens.', href: 'https://github.com/Couragenwanduka/Go_api' },
   { name: 'Expense-Tracker-api', lang: 'Node · MongoDB', desc: 'Expense backend with a schema normalized to 3NF.', href: 'https://github.com/Couragenwanduka/Expense-Tracker-api' },
-  { name: 'Bookworm_Backend', lang: 'Node · Express · MongoDB', desc: 'Bookstore API, MVP shipped in two months as lead backend.', href: 'https://github.com/Couragenwanduka/Bookworm_Backend' },
+  { name: 'Bookworm_Backend', lang: 'Go · PostgreSQL · Claude', desc: 'Reading-room API: books, sync and a rate-limited AI companion. Began as the Node API I led in 2023.', href: 'https://github.com/Couragenwanduka/Bookworm_Backend' },
   { name: 'MecnixBlog', lang: 'Node · Express · MongoDB', desc: 'Blog API with auth and roles, released with permission.', href: 'https://github.com/Couragenwanduka/MecnixBlog' },
 ]
 
