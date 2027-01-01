@@ -150,6 +150,23 @@ export const caseFiles: CaseFile[] = [
     outcome: 'Live and free to read. The 2023 version is still up next to it, so the before and after are one click apart.',
     stack: ['Go', 'PostgreSQL', 'Next.js', 'React', 'TypeScript', 'Tailwind', 'Claude API'],
   },
+  {
+    id: 'CF-09',
+    tag: 'Personal project',
+    client: 'Esusu · fintech demo',
+    title: 'Ajo savings where every kobo is written in the book.',
+    problem:
+      'Ajo runs on trust in one organiser who holds everyone’s money, and the worst case is the organiser, or an early collector, taking the pot and vanishing. I wanted to see what it takes to run one where nobody holds the money and the numbers always add up.',
+    actions: [
+      'A double-entry ledger in PostgreSQL in whole kobo, append-only, with a trigger that refuses any transaction that does not balance.',
+      'Paystack payments in test mode, with idempotent webhooks: a repeated event is recorded once, with tests for duplicates and payments landing at the same time.',
+      'Reconciliation that compares Paystack’s charges with the book, plus live ledger checks on a read-only admin page.',
+      'Turn order from a live draw anyone can check, a BVN per person, and part of each early payout held back against "collect and leave".',
+      'One pnpm monorepo: an Express 5 API, Next.js 16 web, an Expo mobile app and a shared typed client, with 36 tests and CI.',
+    ],
+    outcome: 'Real Paystack test payments land in the book and reconcile with Paystack. Payouts and the BVN check are simulated, and the README says so.',
+    stack: ['TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Next.js', 'React Native', 'Paystack'],
+  },
 ]
 
 export type Role = {
@@ -238,6 +255,7 @@ export type Product = {
   blurb: string
   image: string
   fit?: 'contain' // for screenshots that are not 16:10
+  video?: string // a short silent loop shown in place of the image
   bg?: string
   links: { label: string; href: string }[]
 }
@@ -250,6 +268,15 @@ export const products: Product[] = [
       'A hospital system for Nigeria, built end to end. A phone-first patient app for booking, results and bills, a staff app for doctors, nurses, pharmacy, lab, admin and ambulance crews, and a Python ML service whose models run in shadow next to the rules.',
     image: '/work/ilera.jpg',
     links: [{ label: 'Code', href: 'https://github.com/Couragenwanduka/ilera' }],
+  },
+  {
+    title: 'Esusu',
+    kind: 'Platform',
+    blurb:
+      'Ajo (rotating savings) where the organiser never holds the money. A double-entry ledger the database keeps balanced, Paystack test payments, idempotent webhooks and reconciliation against Paystack, with web, mobile and admin apps on one typed API.',
+    image: '/work/esusu.jpg',
+    video: '/work/esusu.mp4',
+    links: [{ label: 'Code', href: 'https://github.com/Couragenwanduka/Esusu' }],
   },
   {
     title: 'Bookworm',

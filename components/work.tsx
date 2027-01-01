@@ -26,6 +26,20 @@ const Card = ({ p, big }: { p: Product; big?: boolean }) => (
         loading="lazy"
         className={`h-full w-full transition duration-700 group-hover:scale-[1.04] ${p.fit === 'contain' ? 'object-contain' : 'object-cover object-top'}`}
       />
+      {p.video && (
+        // A silent walkthrough over the still; hidden for people who ask for less motion.
+        <video
+          src={p.video}
+          poster={encodeURI(p.image)}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={`${p.title} walkthrough`}
+          className="absolute inset-0 h-full w-full object-cover object-top motion-reduce:hidden"
+        />
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-panel via-transparent to-transparent" />
       <div className="absolute top-4 left-4 flex gap-2 font-mono text-[11px]">
         <span className="rounded-lg bg-ink/80 px-2.5 py-1 text-mute backdrop-blur">
