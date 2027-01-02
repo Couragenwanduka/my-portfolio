@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { products, repos, type Product } from './data'
 import SectionHead from './section-head'
 
@@ -9,7 +9,7 @@ type Filter = (typeof filters)[number]
 const matches = (p: Product, f: Filter) =>
   f === 'All' || (f === 'More work' ? !p.org : p.org === f)
 
-const Card = ({ p, big }: { p: Product; big?: boolean }) => (
+const Card = ({ p, big, onWatch }: { p: Product; big?: boolean; onWatch: (p: Product) => void }) => (
   <article
     className={`spot group flex flex-col overflow-hidden rounded-3xl border border-line bg-panel transition hover:border-fg/20 ${
       big ? 'md:col-span-2' : ''
@@ -41,6 +41,19 @@ const Card = ({ p, big }: { p: Product; big?: boolean }) => (
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-panel via-transparent to-transparent" />
+      {p.demo && (
+        <button
+          onClick={() => onWatch(p)}
+          aria-label={`Watch the ${p.title} demo`}
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          <span className="flex size-16 items-center justify-center rounded-full bg-ink/80 text-ok ring-1 ring-ok/40 backdrop-blur transition group-hover:scale-110">
+            <svg viewBox="0 0 24 24" className="ml-1 size-7" fill="currentColor" aria-hidden>
+              <path d="M7 4.5v15l12.5-7.5z" />
+            </svg>
+          </span>
+        </button>
+      )}
       <div className="absolute top-4 left-4 flex gap-2 font-mono text-[11px]">
         <span className="rounded-lg bg-ink/80 px-2.5 py-1 text-mute backdrop-blur">
           {p.org ? `${p.org} · ${p.kind}` : p.kind}
@@ -63,6 +76,14 @@ const Card = ({ p, big }: { p: Product; big?: boolean }) => (
         <p className="mt-1.5 text-mute">{p.blurb}</p>
       </div>
       <div className="mt-auto flex flex-wrap gap-2">
+        {p.demo && (
+          <button
+            onClick={() => onWatch(p)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-ok/40 px-3 py-1.5 text-sm text-ok transition hover:bg-ok/10"
+          >
+            Watch demo <span aria-hidden>▶</span>
+          </button>
+        )}
         {p.links.map((l) => (
           <a
             key={l.href}
@@ -79,8 +100,53 @@ const Card = ({ p, big }: { p: Product; big?: boolean }) => (
   </article>
 )
 
+// The full walkthrough, with sound and controls. Esc, the close button or a click
+// outside the video closes it.
+const DemoPlayer = ({ p, onClose }: { p: Product; onClose: () => void }) => {
+  const close = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    close.current?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflow
+    }
+  }, [onClose])
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${p.title} demo`}
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 backdrop-blur"
+    >
+      <div onClick={(e) => e.stopPropagation()} className="relative flex max-h-full flex-col items-end gap-3">
+        <button
+          ref={close}
+          onClick={onClose}
+          className="rounded-xl border border-line px-3 py-1.5 text-sm text-mute transition hover:text-fg"
+        >
+          Close ✕
+        </button>
+        <video
+          src={p.demo}
+          poster={encodeURI(p.image)}
+          controls
+          autoPlay
+          playsInline
+          className="max-h-[calc(100vh-6rem)] w-auto max-w-full rounded-2xl border border-line bg-black"
+        />
+      </div>
+    </div>
+  )
+}
+
 const Work = () => {
   const [f, setF] = useState<Filter>('All')
+  const [watching, setWatching] = useState<Product | null>(null)
   const list = products.filter((p) => matches(p, f))
 
   return (
@@ -113,7 +179,7 @@ const Work = () => {
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {list.map((p, i) => (
-            <Card key={p.title} p={p} big={i === 0} />
+            <Card key={p.title} p={p} big={i === 0} onWatch={setWatching} />
           ))}
         </div>
 
@@ -149,6 +215,7 @@ const Work = () => {
           ))}
         </div>
       </div>
+      {watching && <DemoPlayer p={watching} onClose={() => setWatching(null)} />}
     </section>
   )
 }

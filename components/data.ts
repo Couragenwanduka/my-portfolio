@@ -256,6 +256,7 @@ export type Product = {
   image: string
   fit?: 'contain' // for screenshots that are not 16:10
   video?: string // a short silent loop shown in place of the image
+  demo?: string // a full walkthrough with sound, opened with a Watch button
   bg?: string
   links: { label: string; href: string }[]
 }
@@ -276,6 +277,7 @@ export const products: Product[] = [
       'Ajo (rotating savings) where the organiser never holds the money. A double-entry ledger the database keeps balanced, Paystack test payments, idempotent webhooks and reconciliation against Paystack, with web, mobile and admin apps on one typed API.',
     image: '/work/esusu.jpg',
     video: '/work/esusu.mp4',
+    demo: '/work/esusu-demo.mp4',
     links: [{ label: 'Code', href: 'https://github.com/Couragenwanduka/Esusu' }],
   },
   {
