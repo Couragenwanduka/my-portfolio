@@ -1,13 +1,13 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { products, repos, type Product } from './data'
+import { earlier, products, repos, type Product } from './data'
 import SectionHead from './section-head'
 
-const filters = ['All', 'CMS', 'SeamFlex', 'More work'] as const
+const filters = ['All', 'Own builds', 'CMS', 'SeamFlex'] as const
 type Filter = (typeof filters)[number]
 const matches = (p: Product, f: Filter) =>
-  f === 'All' || (f === 'More work' ? !p.org : p.org === f)
+  f === 'All' || (f === 'Own builds' ? !p.org : p.org === f)
 
 const Card = ({ p, big, onWatch }: { p: Product; big?: boolean; onWatch: (p: Product) => void }) => (
   <article
@@ -83,6 +83,14 @@ const Card = ({ p, big, onWatch }: { p: Product; big?: boolean; onWatch: (p: Pro
           >
             Watch demo <span aria-hidden>▶</span>
           </button>
+        )}
+        {p.caseFile && (
+          <a
+            href={`#case-${p.caseFile}`}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-line px-3 py-1.5 text-sm transition hover:border-ok/50 hover:text-ok"
+          >
+            Case file <span aria-hidden>↑</span>
+          </a>
         )}
         {p.links.map((l) => (
           <a
@@ -182,6 +190,24 @@ const Work = () => {
             <Card key={p.title} p={p} big={i === 0} onWatch={setWatching} />
           ))}
         </div>
+
+        <p className="reveal mt-8 font-mono text-xs leading-relaxed text-mute">
+          <span className="text-fg">Earlier builds:</span>{' '}
+          {earlier.map((e, i) => (
+            <span key={e.title}>
+              {i > 0 && ' · '}
+              {e.title}
+              {e.links.map((l) => (
+                <span key={l.href}>
+                  {' '}
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-ok">
+                    {l.label}
+                  </a>
+                </span>
+              ))}
+            </span>
+          ))}
+        </p>
 
         <div className="reveal mt-16 overflow-hidden rounded-3xl border border-line bg-ink">
           <div className="flex items-center justify-between border-b border-line px-6 py-4">

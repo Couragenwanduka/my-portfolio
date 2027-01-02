@@ -1,7 +1,7 @@
-import { roles } from './data'
+import { careerStart, roles } from './data'
 import SectionHead from './section-head'
 
-const START: [number, number] = [2023, 12]
+const START = careerStart
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 const toIndex = ([y, m]: [number, number]) => (y - START[0]) * 12 + (m - START[1])
@@ -28,7 +28,7 @@ const Uptime = () => {
           title={
             <>
               {total} months.{' '}
-              <span className="font-serif font-normal text-ok italic">Zero downtime.</span>
+              <span className="font-serif font-normal text-ok italic">No gaps.</span>
             </>
           }
           aside="My career as a status page. Every bar is a month I was shipping for someone. There are no gaps to explain."

@@ -1,11 +1,25 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { caseFiles } from './data'
 import SectionHead from './section-head'
 
 const CaseFiles = () => {
   const [active, setActive] = useState(0)
+
+  // Links such as #case-ondoo open that case file.
+  useEffect(() => {
+    const open = () => {
+      const slug = window.location.hash.match(/^#case-(.+)$/)?.[1]
+      const i = caseFiles.findIndex((f) => f.slug === slug)
+      if (i < 0) return
+      setActive(i)
+      document.getElementById('cases')?.scrollIntoView({ behavior: 'smooth' })
+    }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [])
   const c = caseFiles[active]
 
   return (

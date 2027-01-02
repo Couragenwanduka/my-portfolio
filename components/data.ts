@@ -7,8 +7,16 @@ export const contact = {
   cv: '/Courage_Nduka_CV.pdf',
 }
 
+export const availability = 'Open to full-time remote roles and select contracts · Abuja, WAT (UTC+1)'
+
+// The first month of paid work. The hero and the track record both count from
+// here, so they always show the same number.
+export const careerStart: [number, number] = [2023, 12]
+export const monthsShipping = (now = new Date()) =>
+  (now.getFullYear() - careerStart[0]) * 12 + (now.getMonth() + 1 - careerStart[1]) + 1
+
 export const proof = [
-  { value: '3', unit: 'years', label: 'shipping production code, no gaps' },
+  { value: String(monthsShipping()), unit: 'months', label: 'shipping production code, no gaps' },
   { value: '20', unit: 'devs', label: 'led on a learning platform at Genesys' },
   { value: '+40', unit: '%', label: 'user engagement on that platform' },
   { value: '3', unit: 'countries', label: 'of clients: Nigeria, Russia, India' },
@@ -17,6 +25,7 @@ export const proof = [
 
 export type CaseFile = {
   id: string
+  slug: string // for links such as #case-ondoo
   tag: string
   client: string
   title: string
@@ -29,22 +38,58 @@ export type CaseFile = {
 export const caseFiles: CaseFile[] = [
   {
     id: 'CF-01',
-    tag: 'Four products, one team',
-    client: 'Corona Management Systems',
-    title: 'Four products for one company, all running at the same time.',
+    slug: 'ondoo',
+    tag: 'Event ticketing',
+    client: 'ondoo · CMS',
+    title: 'Tickets, the door and the payout for events in Lagos.',
     problem:
-      'CMS runs event ticketing, event access, public health insurance and live polling. Each one has money, personal records or a live crowd riding on it.',
+      'Hosts need to sell tickets, get a crowd through the door fast and get paid. Every one of those steps has money or a live queue riding on it.',
     actions: [
-      'ondoo: ticketing for Lagos with Paystack checkout, door check-in and host payouts, plus a full frontend redesign now in staging.',
-      'CHIMIS: white-label health insurance where each programme is its own tenant, with plans, beneficiaries, coverage and provider access.',
-      'Onevie: event access API with registration, Stripe and Paystack, and QR and kiosk check-in, built on Clean Architecture.',
+      'Paystack checkout with a hold timer, so a seat is held while a guest pays and released if they do not.',
+      'Door mode: a check-in scanner that tells staff at a glance whether a ticket is valid, already used or unknown.',
+      'A host dashboard for events, guests, discounts, teams and payouts to the host’s bank.',
       'ondoo Poll: live voting where phones join by code and the big screen updates in real time.',
+      'A full frontend redesign, now in staging, that opens on a living 3D city of events.',
     ],
-    outcome: 'Onevie and the CHIMIS BHIS provider portal are live, ondoo Poll ran a staff awards night, ondoo’s redesign is in staging.',
-    stack: ['Next.js', 'NestJS', 'Python', 'PostgreSQL', 'Redis', 'Paystack'],
+    outcome: 'Over ₦10 million in ticket sales through ondoo. ondoo Poll ran a staff awards night, and the redesign is in staging.',
+    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Redis', 'Paystack'],
   },
   {
     id: 'CF-02',
+    slug: 'onevie',
+    tag: 'Event access',
+    client: 'Onevie · CMS',
+    title: 'Registration, payment and entry for paid events.',
+    problem:
+      'Organisers need guests to register, pay in naira or dollars and get in without a queue, and the door cannot slow down when the crowd arrives.',
+    actions: [
+      'An event access API in Python on Clean Architecture, with Celery and Redis for the work that runs in the background.',
+      'Registration and ticketing with both Stripe and Paystack, so local and international guests can pay.',
+      'QR and kiosk check-in at the door.',
+      'Live dashboards so organisers see registrations and entries as they happen.',
+    ],
+    outcome: 'Live at onevie.app, with over $30,000 in payments through the platform in 2026.',
+    stack: ['Python', 'Clean Architecture', 'Celery', 'Redis', 'Stripe', 'Paystack'],
+  },
+  {
+    id: 'CF-03',
+    slug: 'chimis',
+    tag: 'Public health insurance',
+    client: 'CHIMIS · CMS',
+    title: 'Health insurance for a state programme, one tenant per scheme.',
+    problem:
+      'A public health insurance scheme has to enrol beneficiaries, manage plans and coverage, and let hospitals check who is covered, and each programme needs its data kept apart.',
+    actions: [
+      'A white-label platform where each programme is its own tenant, with its own plans, beneficiaries and coverage.',
+      'A provider portal where hospitals check a beneficiary’s coverage and access.',
+      'Access rules so each programme, provider and staff member sees only what they should.',
+    ],
+    outcome: 'Live in Bayelsa State as the BHIS provider portal.',
+    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Multi-tenancy'],
+  },
+  {
+    id: 'CF-04',
+    slug: 'punch',
     tag: 'Production rescue',
     client: 'Punch Group · India',
     title: 'Brought in when production was slow, wrong and losing data.',
@@ -59,7 +104,8 @@ export const caseFiles: CaseFile[] = [
     stack: ['Node.js', 'Database audit', 'Security review'],
   },
   {
-    id: 'CF-03',
+    id: 'CF-05',
+    slug: 'genesys',
     tag: 'Team lead',
     client: 'Genesys',
     title: 'Led 20 developers to ship a learning management system.',
@@ -74,7 +120,8 @@ export const caseFiles: CaseFile[] = [
     stack: ['Node.js', 'PostgreSQL', 'Jest', 'AI API'],
   },
   {
-    id: 'CF-04',
+    id: 'CF-06',
+    slug: 'seamflex',
     tag: 'Multi-tenant SaaS',
     client: 'SeamFlex',
     title: 'Real-time project management for many companies on one platform.',
@@ -89,7 +136,8 @@ export const caseFiles: CaseFile[] = [
     stack: ['NestJS', 'React', 'WebSockets', 'RBAC', 'PostgreSQL'],
   },
   {
-    id: 'CF-05',
+    id: 'CF-07',
+    slug: 'fit',
     tag: 'Enterprise workflow',
     client: 'FIT Group of Companies',
     title: 'Paper memos replaced with routed, approved, tracked ones.',
@@ -103,7 +151,8 @@ export const caseFiles: CaseFile[] = [
     stack: ['Next.js', 'Node.js', 'PostgreSQL'],
   },
   {
-    id: 'CF-06',
+    id: 'CF-08',
+    slug: 'easehow',
     tag: 'Remote contract',
     client: 'EaseHow · Russia',
     title: 'A freelance marketplace that lives inside Telegram.',
@@ -115,8 +164,10 @@ export const caseFiles: CaseFile[] = [
     ],
     outcome: 'Delivered end to end for an overseas client, fully remote.',
     stack: ['React', 'Telegram Mini Apps', 'Bot API', 'Node.js'],
-  },  {
-    id: 'CF-07',
+  },
+  {
+    id: 'CF-09',
+    slug: 'ilera',
     tag: 'Own product',
     client: 'Ìlera · personal build',
     title: 'A whole hospital, from the front desk to the ambulance.',
@@ -134,7 +185,8 @@ export const caseFiles: CaseFile[] = [
     stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript', 'Python', 'scikit-learn', 'MLflow', 'mediasoup'],
   },
   {
-    id: 'CF-08',
+    id: 'CF-10',
+    slug: 'bookworm',
     tag: 'Team project, rebuilt',
     client: 'Bookworm · Learnable 2023, rebuilt solo',
     title: 'A bootcamp reading app, grown into a real reading room.',
@@ -151,7 +203,8 @@ export const caseFiles: CaseFile[] = [
     stack: ['Go', 'PostgreSQL', 'Next.js', 'React', 'TypeScript', 'Tailwind', 'Claude API'],
   },
   {
-    id: 'CF-09',
+    id: 'CF-11',
+    slug: 'esusu',
     tag: 'Personal project',
     client: 'Esusu · fintech demo',
     title: 'Ajo savings where every kobo is written in the book.',
@@ -233,17 +286,17 @@ export const layers = [
   {
     name: 'API',
     note: 'Rules, auth, business logic',
-    items: ['Node.js', 'NestJS', 'Express', 'Spring Boot', 'FastAPI', 'Go', 'REST', 'RBAC'],
+    items: ['Node.js', 'NestJS', 'Express', 'Go', 'Spring Boot'],
   },
   {
     name: 'Data & realtime',
     note: 'Where truth lives',
-    items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Prisma', 'TypeORM', 'WebSockets', 'Socket.IO'],
+    items: ['PostgreSQL', 'Redis', 'MongoDB', 'Prisma', 'WebSockets'],
   },
   {
     name: 'Infrastructure',
     note: 'Keeping it up',
-    items: ['Docker', 'Linux', 'Nginx', 'PM2', 'Git', 'DDD', 'Multi-tenancy'],
+    items: ['Docker', 'Linux', 'Nginx', 'GitHub Actions', 'Git'],
   },
 ]
 
@@ -259,34 +312,35 @@ export type Product = {
   demo?: string // a full walkthrough with sound, opened with a Watch button
   bg?: string
   links: { label: string; href: string }[]
+  caseFile?: string // slug of the case file that tells the full story
 }
 
 export const products: Product[] = [
   {
     title: 'Ìlera',
     kind: 'Platform',
-    blurb:
-      'A hospital system for Nigeria, built end to end. A phone-first patient app for booking, results and bills, a staff app for doctors, nurses, pharmacy, lab, admin and ambulance crews, and a Python ML service whose models run in shadow next to the rules.',
+    blurb: 'A hospital system for Nigeria: patient app, staff app and ML models running in shadow.',
     image: '/work/ilera.jpg',
+    caseFile: 'ilera',
     links: [{ label: 'Code', href: 'https://github.com/Couragenwanduka/ilera' }],
   },
   {
     title: 'Esusu',
     kind: 'Platform',
-    blurb:
-      'Ajo (rotating savings) where the organiser never holds the money. A double-entry ledger the database keeps balanced, Paystack test payments, idempotent webhooks and reconciliation against Paystack, with web, mobile and admin apps on one typed API.',
+    blurb: 'Ajo savings where the organiser never holds the money, on a ledger that always balances.',
     image: '/work/esusu.jpg',
     video: '/work/esusu.mp4',
     demo: '/work/esusu-demo.mp4',
+    caseFile: 'esusu',
     links: [{ label: 'Code', href: 'https://github.com/Couragenwanduka/Esusu' }],
   },
   {
     title: 'Bookworm',
     kind: 'Live product',
     status: 'Live',
-    blurb:
-      'A cozy reading room for classic books. Built with a team at Learnable in 2023, rebuilt by me in Go and Next.js: paged reading, highlights and notes, night mode, background sounds, read-aloud and a spoiler-free reading companion on Claude.',
+    blurb: 'A cozy reading room for classic books, rebuilt from my 2023 team project.',
     image: '/work/bookworm.jpg',
+    caseFile: 'bookworm',
     links: [
       { label: 'Live site', href: 'https://bookworm-reading-room.vercel.app' },
       { label: 'Frontend code', href: 'https://github.com/Couragenwanduka/Bookworm-Frontend' },
@@ -299,12 +353,13 @@ export const products: Product[] = [
     kind: 'Platform',
     org: 'CMS',
     status: 'Staging',
-    blurb:
-      'Event ticketing for Lagos: discovery, Paystack checkout, door check-in, payouts, teams and live games. The redesign on staging opens on a living 3D city of events.',
+    blurb: 'Event ticketing for Lagos: Paystack checkout, door check-in and host payouts.',
     image: '/work/ondoo.jpg',
+    caseFile: 'ondoo',
     links: [
       { label: 'Staging redesign', href: 'https://staging.useondoo.com/' },
       { label: 'Live site', href: 'https://www.useondoo.com' },
+      { label: 'ondoo Poll', href: 'https://ondoo-poll.vercel.app/' },
     ],
   },
   {
@@ -312,9 +367,9 @@ export const products: Product[] = [
     kind: 'Platform',
     org: 'CMS',
     status: 'Live',
-    blurb:
-      'Event access platform: registration, ticketing, Stripe and Paystack, QR and kiosk check-in, live dashboards. Python API on Clean Architecture with Celery and Redis.',
+    blurb: 'Event registration, payment and entry, with Stripe, Paystack and QR check-in.',
     image: '/work/onevie.jpg',
+    caseFile: 'onevie',
     links: [{ label: 'Visit', href: 'https://www.onevie.app' }],
   },
   {
@@ -322,83 +377,30 @@ export const products: Product[] = [
     kind: 'Platform',
     org: 'CMS',
     status: 'Live',
-    blurb:
-      'White-label health insurance platform for public programmes: beneficiaries, plans, coverage and provider access, one tenant per programme. This is the BHIS provider portal.',
+    blurb: 'White-label public health insurance. This is the BHIS provider portal.',
     image: '/work/chimis.jpg',
+    caseFile: 'chimis',
     links: [{ label: 'Provider portal', href: 'https://bhishcp.chimis.app/login' }],
-  },
-  {
-    title: 'ondoo Poll',
-    kind: 'Live product',
-    org: 'CMS',
-    status: 'Live',
-    blurb:
-      'Live voting for events. Guests join by code or QR from their phones and the big screen shows votes landing in real time. Ran a staff and crew awards night.',
-    image: '/work/poll.jpg',
-    fit: 'contain',
-    bg: '#ee6370',
-    links: [{ label: 'Join a poll', href: 'https://ondoo-poll.vercel.app/' }],
   },
   {
     title: 'SeamSuite',
     kind: 'Platform',
     org: 'SeamFlex',
     status: 'Staging',
-    blurb:
-      'Enterprise workflow platform: one sign-in (SeamID) across CRM, field service, grants, time tracking and project management with sprints and Gantt charts.',
+    blurb: 'Enterprise workflow: one sign-in across CRM, field service, grants and projects.',
     image: '/work/seamsuite.jpg',
+    caseFile: 'seamflex',
     links: [{ label: 'Staging', href: 'https://staging.seamsuite.com/' }],
   },
-  {
-    title: 'EaseHow',
-    kind: 'Live product',
-    blurb: 'Freelance marketplace inside Telegram: Mini App, bot and landing page.',
-    image: '/shot-5-33-34.png',
-    links: [
-      { label: 'Bot', href: 'https://t.me/easehowbot' },
-    ],
-  },
-  {
-    title: 'Zwilt',
-    kind: 'Live product',
-    blurb: 'Hiring platform that helps companies run their recruiting process.',
-    image: '/Screenshot 2025-01-05 at 16.49.56.png',
-    links: [],
-  },
-  {
-    title: 'Flight search',
-    kind: 'Web',
-    blurb: 'Search, filter and compare flights with real-time filtering. Google Flights style.',
-    image: '/Screenshot 2025-01-05 at 16.25.55.png',
-    links: [
-      { label: 'Live', href: 'https://spotter-ten.vercel.app/' },
-      { label: 'Code', href: 'https://github.com/Couragenwanduka/spotter.git' },
-    ],
-  },
-  {
-    title: 'SolraLab',
-    kind: 'Web',
-    blurb: 'Content site and blog built with Next.js.',
-    image: '/Screenshot 2025-01-05 at 16.53.06.png',
-    links: [],
-  },
-  {
-    title: 'Uifry',
-    kind: 'Web',
-    blurb: 'Multi-page Next.js site with a Leaflet map for routing.',
-    image: '/Screenshot 2025-01-05 at 15.57.34.png',
-    links: [
-      { label: 'Live', href: 'https://uifry-beta-lake.vercel.app/' },
-      { label: 'Code', href: 'https://github.com/Couragenwanduka/Uifry.git' },
-    ],
-  },
-  {
-    title: 'Mecnix',
-    kind: 'Web',
-    blurb: 'Company landing page: services, testimonials, clear call to action.',
-    image: '/Screenshot 2025-01-05 at 15.59.48.png',
-    links: [{ label: 'Live', href: 'https://mecnix-alpha.vercel.app/' }],
-  },
+]
+
+// Smaller and earlier work, shown as one line under the cards.
+export const earlier: { title: string; links: { label: string; href: string }[] }[] = [
+  { title: 'Flight search', links: [{ label: 'live', href: 'https://spotter-ten.vercel.app/' }, { label: 'code', href: 'https://github.com/Couragenwanduka/spotter.git' }] },
+  { title: 'Uifry', links: [{ label: 'live', href: 'https://uifry-beta-lake.vercel.app/' }, { label: 'code', href: 'https://github.com/Couragenwanduka/Uifry.git' }] },
+  { title: 'Mecnix', links: [{ label: 'live', href: 'https://mecnix-alpha.vercel.app/' }] },
+  { title: 'EaseHow', links: [{ label: 'bot', href: 'https://t.me/easehowbot' }] },
+  { title: 'SolraLab', links: [] },
 ]
 
 export const repos = [

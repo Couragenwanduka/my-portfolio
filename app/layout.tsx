@@ -13,11 +13,11 @@ const serif = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: 'Courage Nduka · Full Stack Engineer',
+  title: 'Courage Nduka · Full Stack Engineer, open to remote roles',
   description:
     'Full stack engineer in Abuja. Interface to API to database. Multi-tenant SaaS, real-time systems and production rescue.',
   openGraph: {
-    title: 'Courage Nduka · Full Stack Engineer',
+    title: 'Courage Nduka · Full Stack Engineer, open to remote roles',
     description: 'Software that stays up when it matters.',
   },
 }

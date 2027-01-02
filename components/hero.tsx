@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import NetworkCanvas from './network-canvas'
-import { contact } from './data'
+import { availability, caseFiles, contact } from './data'
 
 const lines = [
   'interface → api → database',
@@ -70,7 +70,7 @@ const Hero = () => (
             <span className="pulse size-1.5 rounded-full bg-ok" />
             OPERATIONAL
           </span>
-          Taking select contracts · Abuja, WAT
+          Abuja, Nigeria · WAT (UTC+1), working hours overlap CET
         </div>
 
         <h1
@@ -91,6 +91,14 @@ const Hero = () => (
         >
           I&apos;m <span className="text-fg">Courage Nduka</span>, a full stack engineer. I build products from
           the screen to the database, and I get called in when production breaks.
+        </p>
+
+        <p
+          className="reveal mt-4 flex items-center gap-2 text-sm text-fg/90"
+          style={{ '--d': '190ms' } as React.CSSProperties}
+        >
+          <span className="pulse size-2 shrink-0 rounded-full bg-ok" />
+          {availability}
         </p>
 
         <div className="reveal mt-6" style={{ '--d': '220ms' } as React.CSSProperties}>
@@ -147,10 +155,13 @@ const Hero = () => (
             ))}
           </dl>
         </div>
-        <div className="absolute top-16 -left-10 hidden rounded-2xl border border-line bg-ink/90 px-4 py-3 font-mono text-[11px] shadow-2xl backdrop-blur sm:block">
-          <span className="text-mute">incident CF-02</span>
+        <a
+          href="#case-punch"
+          className="absolute top-16 -left-10 hidden rounded-2xl border border-line bg-ink/90 px-4 py-3 font-mono text-[11px] shadow-2xl backdrop-blur transition hover:border-ok/40 sm:block"
+        >
+          <span className="text-mute">incident {caseFiles.find((f) => f.slug === 'punch')?.id}</span>
           <span className="ml-3 rounded bg-ok/15 px-1.5 py-0.5 text-ok">resolved</span>
-        </div>
+        </a>
       </div>
     </div>
 
