@@ -33,6 +33,8 @@ export type CaseFile = {
   actions: string[]
   outcome: string
   stack: string[]
+  // Photos or short silent clips from real use, shown under the outcome.
+  gallery?: { title: string; items: { src: string; poster?: string; alt: string; caption: string }[] }
 }
 
 export const caseFiles: CaseFile[] = [
@@ -53,6 +55,22 @@ export const caseFiles: CaseFile[] = [
     ],
     outcome: 'Over ₦10 million in ticket sales through ondoo. ondoo Poll ran a staff awards night, and the redesign is in staging.',
     stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Redis', 'Paystack'],
+    gallery: {
+      title: 'From the night · ondoo Poll at a staff awards party, December 2026',
+      items: [
+        {
+          src: '/work/ondoo-night.mp4',
+          poster: '/work/ondoo-night-poster.jpg',
+          alt: 'The big screen at the party showing the ondoo Poll join page with its QR code',
+          caption: 'Guests join from their phones with the QR code or room code.',
+        },
+        {
+          src: '/work/ondoo-night.jpg',
+          alt: 'The big screen showing the Outstanding Staff of the Year 2026 vote, nominee names blurred',
+          caption: 'The vote on the big screen. Results show when the timer ends.',
+        },
+      ],
+    },
   },
   {
     id: 'CF-02',

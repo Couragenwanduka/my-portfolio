@@ -97,6 +97,39 @@ const CaseFiles = () => {
             <p className="mt-2 text-lg font-medium">{c.outcome}</p>
           </div>
 
+          {c.gallery && (
+            <div className="mt-8 max-w-3xl">
+              <p className="font-mono text-[11px] tracking-widest text-mute uppercase">{c.gallery.title}</p>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                {c.gallery.items.map((g) => (
+                  <figure key={g.src} className="overflow-hidden rounded-2xl border border-line bg-raise">
+                    {g.src.endsWith('.mp4') ? (
+                      <video
+                        src={g.src}
+                        poster={g.poster}
+                        aria-label={g.alt}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        className="aspect-[3/4] w-full object-cover motion-reduce:hidden"
+                      />
+                    ) : null}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={g.poster ?? g.src}
+                      alt={g.alt}
+                      loading="lazy"
+                      className={`aspect-[3/4] w-full object-cover ${g.src.endsWith('.mp4') ? 'hidden motion-reduce:block' : ''}`}
+                    />
+                    <figcaption className="px-3 py-2.5 text-xs leading-snug text-mute">{g.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="mt-6 flex flex-wrap gap-2">
             {c.stack.map((s) => (
               <span key={s} className="rounded-lg border border-line px-2.5 py-1 font-mono text-xs text-mute">
